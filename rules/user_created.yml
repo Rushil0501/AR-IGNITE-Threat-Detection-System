@@ -1,0 +1,12 @@
+title: New user account created
+level: medium
+mitre:
+  - {id: T1136.001, name: Local Account, tactics: [Persistence]}
+logsource: {channel: Security}
+detection:
+  created: {EventID: 4720}
+  condition: created
+explain:
+  what: '"{SubjectUserName}" created a new account called "{TargetUserName}" on {Computer}.'
+  why: Attackers add their own account so they can come back later, even after you change your password.
+  action: If nobody added this account on purpose, disable it in Computer Management or with "net user NAME /active:no", then find out how it was created.

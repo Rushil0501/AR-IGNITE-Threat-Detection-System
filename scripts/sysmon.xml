@@ -1,0 +1,13 @@
+<!-- Records only what the rules use: every process start, and changes to startup registry keys. -->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <ProcessCreate onmatch="exclude" />
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+    </RegistryEvent>
+    <ProcessTerminate onmatch="include" />
+    <FileCreateTime onmatch="include" />
+    <DriverLoad onmatch="include" />
+  </EventFiltering>
+</Sysmon>

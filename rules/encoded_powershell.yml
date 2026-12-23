@@ -1,0 +1,17 @@
+title: PowerShell ran a hidden (encoded) command
+level: medium
+mitre:
+  - {id: T1059.001, name: PowerShell, tactics: [Execution]}
+  - {id: T1027.010, name: Command Obfuscation, tactics: [Stealth]}
+logsource: {channel: Microsoft-Windows-Sysmon/Operational}
+detection:
+  process:
+    EventID: 1
+    Image|endswith: ['\powershell.exe', '\pwsh.exe']
+  encoded:
+    CommandLine|re: '\s[-/]e(c|n[a-z]*)?\s+["'']?[a-z0-9+/]{16,}'
+  condition: process and encoded
+explain:
+  what: '{User} ran PowerShell with a scrambled command. It was started by {ParentImage}.'
+  why: Encoding hides what a command does from people and simple security tools. Some installers and developer tools also do it.
+  action: Look at the program that started it. If you do not recognise it, decode the Base64 text in the evidence to see the real command, and run a virus scan.

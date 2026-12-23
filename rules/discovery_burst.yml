@@ -1,0 +1,18 @@
+title: Burst of system-snooping commands
+level: medium
+mitre:
+  - {id: T1033, name: System Owner/User Discovery, tactics: [Discovery]}
+  - {id: T1082, name: System Information Discovery, tactics: [Discovery]}
+  - {id: T1087.001, name: Local Account, tactics: [Discovery]}
+logsource: {channel: Microsoft-Windows-Sysmon/Operational}
+detection:
+  recon:
+    EventID: 1
+    Image|endswith: ['\whoami.exe', '\hostname.exe', '\ipconfig.exe', '\systeminfo.exe', '\net.exe', '\nltest.exe',
+                     '\tasklist.exe', '\netstat.exe', '\quser.exe', '\arp.exe', '\route.exe']
+  condition: recon
+correlation: {group_by: User, timespan: 120, count: 4, distinct: Image}
+explain:
+  what: '{User} ran {count} different information-gathering commands within 2 minutes. The latest was: {CommandLine}'
+  why: After breaking in, attackers quickly run commands like these to learn which PC and account they landed on.
+  action: If you were not troubleshooting your PC, check which program started them ({ParentImage}) and look for other alerts around this time.

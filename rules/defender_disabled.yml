@@ -1,0 +1,12 @@
+title: Microsoft Defender protection turned off
+level: high
+mitre:
+  - {id: T1685, name: Disable or Modify Tools, tactics: [Defense Impairment]}
+logsource: {channel: Microsoft-Windows-Windows Defender/Operational}
+detection:
+  disabled: {EventID: [5001, 5010, 5012]}
+  condition: disabled
+explain:
+  what: Part of Microsoft Defender's virus protection was switched off on {Computer}.
+  why: Malware often turns off antivirus before it does anything else.
+  action: Open Windows Security and turn protection back on, then run a full scan. Installing another antivirus also causes this and is normal.

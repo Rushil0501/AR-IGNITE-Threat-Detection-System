@@ -1,0 +1,16 @@
+title: Suspicious program set to start with Windows
+level: high
+mitre:
+  - {id: T1547.001, name: Registry Run Keys / Startup Folder, tactics: [Persistence, Privilege Escalation]}
+logsource: {channel: Microsoft-Windows-Sysmon/Operational}
+detection:
+  run_key:
+    EventID: 13
+    TargetObject|contains: ['\CurrentVersion\Run\', '\CurrentVersion\RunOnce\']
+  suspicious:
+    Details|contains: [powershell, pwsh, cmd.exe, mshta, wscript, cscript, rundll32, regsvr32, '\Temp\', '\Users\Public\']
+  condition: run_key and suspicious
+explain:
+  what: '{Image} added a startup entry at {TargetObject}. It will run: {Details}'
+  why: Programs listed here start every time you sign in, which makes it a favourite place for malware.
+  action: Open Task Manager, then Startup apps, and disable the entry if you do not recognise it. Check the file it points to.

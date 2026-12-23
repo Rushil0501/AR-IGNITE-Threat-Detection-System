@@ -1,0 +1,14 @@
+title: Suspicious Windows service installed
+level: high
+mitre:
+  - {id: T1543.003, name: Windows Service, tactics: [Persistence, Privilege Escalation]}
+logsource: {channel: System}
+detection:
+  service: {EventID: 7045, Provider: Service Control Manager}
+  suspicious:
+    ImagePath|contains: [powershell, pwsh, cmd.exe, '%COMSPEC%', mshta, rundll32, '\Temp\', '\Users\', 'ADMIN$']
+  condition: service and suspicious
+explain:
+  what: 'A service named "{ServiceName}" was installed that runs: {ImagePath}'
+  why: Services start on their own with high privileges. Real software rarely runs one from a command prompt, a temporary folder or a user folder.
+  action: If you do not recognise it, stop it in services.msc, delete it with "sc delete NAME" from an administrator terminal and scan the file it points to.

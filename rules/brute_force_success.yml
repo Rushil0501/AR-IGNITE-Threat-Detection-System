@@ -1,0 +1,15 @@
+title: Sign-in succeeded after repeated failures
+level: critical
+mitre:
+  - {id: T1110.001, name: Password Guessing, tactics: [Credential Access]}
+  - {id: T1078, name: Valid Accounts, tactics: [Initial Access, Persistence, Privilege Escalation, Stealth]}
+logsource: {channel: Security}
+detection:
+  failure: {EventID: 4625}
+  success: {EventID: 4624}
+  condition: failure
+correlation: {group_by: TargetUserName, timespan: 600, count: 5, followed_by: success}
+explain:
+  what: Someone signed in as "{TargetUserName}" right after {count} failed attempts. The sign-in came from {IpAddress}.
+  why: This is what a successful password-guessing attack looks like. The attacker may now have the same access as this account.
+  action: If you did not just mistype your own password, treat the account as compromised. Disconnect the PC, change the password from another device and review what happened after this time.

@@ -1,0 +1,14 @@
+title: Suspicious scheduled task created
+level: medium
+mitre:
+  - {id: T1053.005, name: Scheduled Task, tactics: [Execution, Persistence, Privilege Escalation]}
+logsource: {channel: Security}
+detection:
+  task: {EventID: 4698}
+  suspicious:
+    TaskContent|contains: [powershell, pwsh, cmd.exe, mshta, wscript, cscript, '\Temp\', '\Users\Public\']
+  condition: task and suspicious
+explain:
+  what: '"{SubjectUserName}" created a scheduled task named "{TaskName}" that runs a script or a program from an unusual place.'
+  why: Scheduled tasks let malware run again after a restart, without you opening anything.
+  action: Find the task in Task Scheduler and look at its Actions tab. Delete it if you do not know what it is for.

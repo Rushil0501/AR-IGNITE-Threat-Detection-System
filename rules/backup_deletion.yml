@@ -1,0 +1,18 @@
+title: Attempt to delete backups or recovery options
+level: critical
+mitre:
+  - {id: T1490, name: Inhibit System Recovery, tactics: [Impact]}
+logsource: {channel: Microsoft-Windows-Sysmon/Operational}
+detection:
+  process: {EventID: 1}
+  command:
+    CommandLine|re:
+      - 'vssadmin.*\bdelete\b.*shadows'
+      - 'wmic.*shadowcopy.*\bdelete\b'
+      - 'bcdedit.*recoveryenabled.*\bno\b'
+      - 'wbadmin.*\bdelete\b.*(catalog|backup)'
+  condition: process and command
+explain:
+  what: '{User} ran a command that removes Windows backups or recovery: {CommandLine}'
+  why: Ransomware does this just before it encrypts your files, so that you cannot restore them.
+  action: Act now. Disconnect the PC from the network and unplug external drives. If you did not run this yourself, turn the PC off and get help before you use it again.

@@ -1,0 +1,17 @@
+title: PowerShell downloaded and ran code
+level: high
+mitre:
+  - {id: T1059.001, name: PowerShell, tactics: [Execution]}
+  - {id: T1105, name: Ingress Tool Transfer, tactics: [Command and Control]}
+logsource: {channel: Microsoft-Windows-PowerShell/Operational}
+detection:
+  download:
+    EventID: 4104
+    ScriptBlockText|re: 'DownloadString|DownloadData|\b(iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b'
+  execute:
+    ScriptBlockText|re: '\b(iex|Invoke-Expression)\b'
+  condition: download and execute
+explain:
+  what: 'A PowerShell script fetched code from the internet and ran it straight away: {ScriptBlockText}'
+  why: This is a common way to run malware without saving a file that antivirus could scan. Some legitimate installers use the same trick.
+  action: Check the web address in the script. If you were not installing something from it, disconnect from the network and run a full scan.

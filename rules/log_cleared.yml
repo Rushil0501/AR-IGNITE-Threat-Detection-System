@@ -1,0 +1,12 @@
+title: Windows event log cleared
+level: high
+mitre:
+  - {id: T1685.005, name: Clear Windows Event Logs, tactics: [Defense Impairment]}
+logsource: {channel: [Security, System]}
+detection:
+  cleared: {EventID: [1102, 104], Provider: Microsoft-Windows-Eventlog}
+  condition: cleared
+explain:
+  what: '"{SubjectUserName}" erased a Windows event log on {Computer}.'
+  why: Attackers wipe logs to hide what they did. In normal use, logs are almost never cleared.
+  action: If you did not clear it, assume something happened just before this. AR IGNITE keeps its own copy of the events it collected, so check the alerts from before this time.

@@ -1,0 +1,13 @@
+title: Repeated failed sign-ins
+level: high
+mitre:
+  - {id: T1110.001, name: Password Guessing, tactics: [Credential Access]}
+logsource: {channel: Security}
+detection:
+  failure: {EventID: 4625}
+  condition: failure
+correlation: {group_by: TargetUserName, timespan: 300, count: 10}
+explain:
+  what: The account "{TargetUserName}" had {count} failed sign-ins within 5 minutes. The attempts came from {IpAddress}.
+  why: Many failures in a short time usually mean someone, or a program, is guessing the password.
+  action: If this was not you, disconnect the PC from the network, change the password and check which device uses that address. A saved old password in an app can also cause this.

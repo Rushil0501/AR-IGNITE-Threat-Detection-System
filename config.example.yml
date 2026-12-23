@@ -1,0 +1,13 @@
+# Copy this file to config.yml and edit the copy. Git ignores config.yml, so your password stays on this PC.
+poll_seconds: 3
+retention_days: 14      # how long raw events are kept; alerts are kept until you delete the database
+dashboard_port: 8470
+
+email:
+  enabled: false
+  host: smtp.gmail.com
+  port: 587
+  username: you@gmail.com
+  password: ""          # Gmail needs a free app password: https://myaccount.google.com/apppasswords
+  to: you@gmail.com
+  min_level: high       # low, medium, high or critical

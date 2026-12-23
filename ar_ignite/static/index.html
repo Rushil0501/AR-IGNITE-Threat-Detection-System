@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR IGNITE - Threat Detection System</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span class="brand">AR IGNITE</span> Threat Detection System</h1>
+  <p id="connection" role="status"></p>
+</header>
+<main>
+  <p id="notice" class="notice" hidden></p>
+
+  <div class="filters">
+    <label>Time range
+      <select id="hours">
+        <option value="24">Last 24 hours</option>
+        <option value="168">Last 7 days</option>
+        <option value="720">Last 30 days</option>
+      </select>
+    </label>
+    <label>Severity
+      <select id="level">
+        <option value="">All</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </label>
+    <label>Status
+      <select id="status">
+        <option value="">All</option>
+        <option value="new">New</option>
+        <option value="investigating">Investigating</option>
+        <option value="closed">Closed</option>
+      </select>
+    </label>
+  </div>
+
+  <section id="tiles" class="tiles" aria-label="Summary"></section>
+
+  <section class="card">
+    <h2>Alerts over time</h2>
+    <div id="legend" class="legend"></div>
+    <div id="chart"></div>
+  </section>
+
+  <div class="split">
+    <section class="card">
+      <h2>Alerts</h2>
+      <div id="alerts"></div>
+    </section>
+    <section class="card" id="detail" aria-live="polite"></section>
+  </div>
+
+  <section class="card">
+    <h2>MITRE ATT&amp;CK coverage</h2>
+    <p id="coverage" class="muted"></p>
+    <div id="matrix" class="matrix"></div>
+  </section>
+
+  <section class="card">
+    <h2>Log sources</h2>
+    <ul id="sources" class="sources"></ul>
+  </section>
+</main>
+<div id="tooltip" hidden></div>
+</body>
+</html>

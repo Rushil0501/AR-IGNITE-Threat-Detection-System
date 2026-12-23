@@ -1,0 +1,12 @@
+title: Account added to Administrators
+level: high
+mitre:
+  - {id: T1098.007, name: Additional Local or Domain Groups, tactics: [Persistence, Privilege Escalation]}
+logsource: {channel: Security}
+detection:
+  added: {EventID: 4732, TargetSid: S-1-5-32-544}
+  condition: added
+explain:
+  what: '"{SubjectUserName}" gave administrator rights to the account with ID {MemberSid} on {Computer}.'
+  why: An administrator can turn off security tools, read every file and install anything.
+  action: If you did not do this, remove the account from the Administrators group and look at the other alerts from the same time.

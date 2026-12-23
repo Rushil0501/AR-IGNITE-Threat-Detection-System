@@ -1,0 +1,17 @@
+title: Office app started a command shell
+level: critical
+mitre:
+  - {id: T1566.001, name: Spearphishing Attachment, tactics: [Initial Access]}
+  - {id: T1204.002, name: Malicious File, tactics: [Execution]}
+logsource: {channel: Microsoft-Windows-Sysmon/Operational}
+detection:
+  office:
+    EventID: 1
+    ParentImage|endswith: ['\winword.exe', '\excel.exe', '\powerpnt.exe', '\outlook.exe', '\onenote.exe']
+  shell:
+    Image|endswith: ['\powershell.exe', '\pwsh.exe', '\cmd.exe', '\wscript.exe', '\cscript.exe', '\mshta.exe']
+  condition: office and shell
+explain:
+  what: '{ParentImage} started {Image}, which ran: {CommandLine}'
+  why: Documents have no normal reason to open a command shell. It usually means a malicious macro in a file from an email or download.
+  action: Close the document and disconnect from the network. Do not click "Enable content". Delete the file and run a full scan.

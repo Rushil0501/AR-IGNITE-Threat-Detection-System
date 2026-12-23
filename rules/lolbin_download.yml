@@ -1,0 +1,19 @@
+title: Built-in Windows tool used to download a file
+level: high
+mitre:
+  - {id: T1105, name: Ingress Tool Transfer, tactics: [Command and Control]}
+  - {id: T1218, name: System Binary Proxy Execution, tactics: [Stealth]}
+logsource: {channel: Microsoft-Windows-Sysmon/Operational}
+detection:
+  process: {EventID: 1}
+  command:
+    CommandLine|re:
+      - 'certutil.*[-/](urlcache|verifyctl).*http'
+      - 'bitsadmin.*/transfer.*http'
+      - 'mshta.*https?://'
+      - 'regsvr32.*/i:http'
+  condition: process and command
+explain:
+  what: '{User} used a Windows system tool to reach the internet: {CommandLine}'
+  why: Attackers borrow trusted Windows tools for downloads because antivirus is less likely to block them. Normal users rarely need this.
+  action: Check the web address and the program that started it ({ParentImage}). Delete any file it saved and run a scan if you do not recognise it.
