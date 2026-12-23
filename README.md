@@ -2,6 +2,8 @@
 
 AR IGNITE watches the logs on a Windows 11 PC, spots signs of an attack and explains each one in plain English. It is a small SIEM (security information and event management system), the kind of tool security teams use every day.
 
+Built by **AR IGNITE**: Anjali and Rushil.
+
 ![Dashboard with alerts, a timeline and a plain-English explanation](docs/dashboard.png)
 
 - **17 detection rules** mapped to [MITRE ATT&CK](https://attack.mitre.org/) v20, from password guessing to ransomware preparation
